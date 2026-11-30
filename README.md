@@ -103,7 +103,7 @@ Se ha confirmado, según las pruebas comunicadas por el equipo, el acceso al sis
 ## Documentación y entrega
 
 - Guía de instalación y migración: configuración detallada del entorno y SQL Server.
-- Manual breve de usuario: operación de los módulos (adjuntar al finalizar).
+- Manual breve de usuario: operación de los módulos.
 - Respaldo y script SQL: archivos de base de datos incluidos en la entrega.
 - Informe final e historias de usuario: documentación académica complementaria.
 - Evidencias y versión del repositorio: incorporar el enlace y tag/release final una vez publicados.
