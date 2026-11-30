@@ -1,0 +1,22 @@
+# Archivos generados
+/build/
+/dist/
+
+# Configuracion privada de NetBeans
+/nbproject/private/
+
+# Credenciales
+.env
+.env.*
+*.properties.local
+
+# Copias de seguridad de SQL Server
+*.bak
+*.mdf
+*.ldf
+
+# Archivos temporales
+*.log
+*.tmp
+Thumbs.db
+.DS_Store
