@@ -47,7 +47,7 @@ SistemaCitMedicas/
 2. En SQL Server Configuration Manager, habilitar TCP/IP de la instancia que utilizará el sistema. Con Escuchar todo en Sí, dejar Puertos dinámicos TCP de IPAll vacío y configurar Puerto TCP en 1433. Reiniciar el servicio de esa instancia.
 3. Conectar SSMS a `localhost,1433` mediante autenticación de Windows con permisos administrativos. No utilizar LocalDB para esta configuración JDBC.
 4. En Propiedades del servidor > Seguridad, habilitar autenticación de SQL Server y Windows (modo mixto). Reiniciar el servicio.
-5. Restaurar `SistemaCitMedicasDB.bak` con el nombre `SistemaCitMedicasDB`. El archivo `SistemaCitMedicasDB_Estructura_Limpia.sql` es una alternativa para crear el esquema sin los datos del respaldo; no ejecutarlo sobre la base restaurada.
+5. Restaurar `SistemaCitMedicasDB.bak` con el nombre `SistemaCitMedicasDB`. El archivo `SistemaCitMedicasDB.sql` es una alternativa para crear el esquema sin los datos del respaldo; no ejecutarlo sobre la base restaurada.
 6. Crear el login de servicio y vincularlo a la base mediante el siguiente script, ejecutado por un administrador autorizado. Sustituir el marcador por una contraseña propia y segura en ambas líneas.
 
 ```sql
