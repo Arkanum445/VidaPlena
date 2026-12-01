@@ -35,12 +35,7 @@ public class FrmMenuPrincipal extends javax.swing.JFrame {
 
         this.lblUsuarioSesion.setText(usuario.getNombreUsuario() + " | " + usuario.getRol());
 
-        boolean administrador = seguridad.SesionUsuario.esAdministrador();
-
-        this.btnUsuarios.setVisible(administrador);
-        this.btnEspecialidades.setVisible(administrador);
-        this.btnMedicos.setVisible(administrador);
-        this.btnHorarios.setVisible(administrador);
+        this.configurarMenuLateral();
         this.resumenInicio = new PnlInicio();
 
         this.pnlInicio.removeAll();
@@ -50,6 +45,124 @@ public class FrmMenuPrincipal extends javax.swing.JFrame {
         this.pnlInicio.revalidate();
         this.pnlInicio.repaint();
         this.seleccionarBoton(this.btnInicio);
+    }
+
+    private void configurarMenuLateral() {
+
+        boolean administrador = seguridad.SesionUsuario.esAdministrador();
+
+        this.pnlMenuLateral.removeAll();
+        this.pnlMenuLateral.setLayout(new java.awt.BorderLayout());
+        this.pnlMenuLateral.setPreferredSize(new java.awt.Dimension(235, 750));
+        this.pnlMenuLateral.setBackground(new java.awt.Color(6, 59, 73));
+        this.pnlMenuLateral.setBorder(javax.swing.BorderFactory.createEmptyBorder(15, 12, 20, 12));
+
+        javax.swing.JPanel pnlNavegacion = new javax.swing.JPanel();
+
+        pnlNavegacion.setOpaque(false);
+        pnlNavegacion.setLayout(new javax.swing.BoxLayout(pnlNavegacion, javax.swing.BoxLayout.Y_AXIS));
+
+        // Identidad institucional
+        javax.swing.JLabel lblLogo = new javax.swing.JLabel(new javax.swing.ImageIcon(getClass().getResource("/recursos/logo.png")));
+
+        lblLogo.setAlignmentX(java.awt.Component.CENTER_ALIGNMENT);
+
+        javax.swing.JLabel lblCentro = new javax.swing.JLabel("CENTRO DE SALUD");
+        lblCentro.setFont(new java.awt.Font("Segoe UI", java.awt.Font.PLAIN, 11));
+        lblCentro.setForeground(new java.awt.Color(205, 225, 230));
+        lblCentro.setAlignmentX(java.awt.Component.CENTER_ALIGNMENT);
+
+        javax.swing.JLabel lblNombre = new javax.swing.JLabel("VidaPlena");
+        lblNombre.setFont(new java.awt.Font("Segoe UI", java.awt.Font.BOLD, 27));
+        lblNombre.setForeground(java.awt.Color.WHITE);
+        lblNombre.setAlignmentX(java.awt.Component.CENTER_ALIGNMENT);
+
+        javax.swing.JLabel lblDescripcion = new javax.swing.JLabel("Gestión de citas médicas");
+        lblDescripcion.setFont(new java.awt.Font("Segoe UI", java.awt.Font.PLAIN, 12));
+        lblDescripcion.setForeground(new java.awt.Color(160, 195, 205));
+        lblDescripcion.setAlignmentX(java.awt.Component.CENTER_ALIGNMENT);
+
+        pnlNavegacion.add(lblLogo);
+        pnlNavegacion.add(javax.swing.Box.createVerticalStrut(5));
+        pnlNavegacion.add(lblCentro);
+        pnlNavegacion.add(lblNombre);
+        pnlNavegacion.add(lblDescripcion);
+        pnlNavegacion.add(javax.swing.Box.createVerticalStrut(20));
+
+        // Separador
+        javax.swing.JSeparator separador = new javax.swing.JSeparator();
+        separador.setForeground(new java.awt.Color(52, 96, 108));
+        separador.setMaximumSize(new java.awt.Dimension(Integer.MAX_VALUE, 1));
+
+        pnlNavegacion.add(separador);
+        pnlNavegacion.add(javax.swing.Box.createVerticalStrut(15));
+
+        javax.swing.JLabel lblMenu = new javax.swing.JLabel("MENÚ PRINCIPAL");
+        lblMenu.setFont(new java.awt.Font("Segoe UI", java.awt.Font.BOLD, 11));
+        lblMenu.setForeground(new java.awt.Color(160, 195, 205));
+        lblMenu.setAlignmentX(java.awt.Component.CENTER_ALIGNMENT);
+
+        pnlNavegacion.add(lblMenu);
+        pnlNavegacion.add(javax.swing.Box.createVerticalStrut(12));
+
+        // Navegación según el rol
+        javax.swing.JButton[] botones = {
+            this.btnInicio,
+            this.btnPacientes,
+            this.btnCitas,
+            this.btnEspecialidades,
+            this.btnMedicos,
+            this.btnHorarios,
+            this.btnReportes,
+            this.btnUsuarios
+        };
+
+        for (javax.swing.JButton boton : botones) {
+
+            boolean exclusivoAdministrador = boton == this.btnEspecialidades || boton == this.btnMedicos || boton == this.btnHorarios
+                    || boton == this.btnUsuarios;
+
+            boolean permitido = administrador || !exclusivoAdministrador;
+
+            boton.setVisible(permitido);
+
+            if (!permitido) {
+                continue;
+            }
+
+            boton.setAlignmentX(java.awt.Component.CENTER_ALIGNMENT);
+            boton.setPreferredSize(new java.awt.Dimension(211, 42));
+            boton.setMinimumSize(new java.awt.Dimension(211, 42));
+            boton.setMaximumSize(new java.awt.Dimension(Integer.MAX_VALUE, 42));
+
+            pnlNavegacion.add(boton);
+            pnlNavegacion.add(javax.swing.Box.createVerticalStrut(8));
+        }
+
+        // Pie del menú
+        javax.swing.JPanel pnlInferior = new javax.swing.JPanel();
+
+        pnlInferior.setOpaque(false);
+        pnlInferior.setLayout(new javax.swing.BoxLayout(pnlInferior, javax.swing.BoxLayout.Y_AXIS));
+
+        this.btnCerrarSesion.setAlignmentX(java.awt.Component.CENTER_ALIGNMENT);
+        this.btnCerrarSesion.setPreferredSize(new java.awt.Dimension(211, 42));
+        this.btnCerrarSesion.setMaximumSize(new java.awt.Dimension(Integer.MAX_VALUE, 42));
+
+        javax.swing.JLabel lblVersion = new javax.swing.JLabel("VidaPlena · Versión 1.0");
+        lblVersion.setFont(new java.awt.Font("Segoe UI", java.awt.Font.PLAIN, 10));
+        lblVersion.setForeground(new java.awt.Color(160, 195, 205));
+        lblVersion.setAlignmentX(java.awt.Component.CENTER_ALIGNMENT);
+
+        pnlInferior.add(this.btnCerrarSesion);
+        pnlInferior.add(javax.swing.Box.createVerticalStrut(12));
+        pnlInferior.add(lblVersion);
+
+        this.pnlMenuLateral.add(pnlNavegacion, java.awt.BorderLayout.NORTH);
+        this.pnlMenuLateral.add(pnlInferior, java.awt.BorderLayout.SOUTH);
+
+        this.pnlMenuLateral.revalidate();
+        this.pnlMenuLateral.repaint();
     }
 
     /**
@@ -71,6 +184,7 @@ public class FrmMenuPrincipal extends javax.swing.JFrame {
         btnReportes = new javax.swing.JButton();
         btnUsuarios = new javax.swing.JButton();
         btnCerrarSesion = new javax.swing.JButton();
+        jLabel1 = new javax.swing.JLabel();
         pnlPrincipal = new javax.swing.JPanel();
         pnlCabecera = new javax.swing.JPanel();
         lblTituloSeccion = new javax.swing.JLabel();
@@ -167,28 +281,37 @@ public class FrmMenuPrincipal extends javax.swing.JFrame {
         btnCerrarSesion.setPreferredSize(new java.awt.Dimension(205, 42));
         btnCerrarSesion.addActionListener(this::btnCerrarSesionActionPerformed);
 
+        jLabel1.setIcon(new javax.swing.ImageIcon(getClass().getResource("/recursos/logo.png"))); // NOI18N
+
         javax.swing.GroupLayout pnlMenuLateralLayout = new javax.swing.GroupLayout(pnlMenuLateral);
         pnlMenuLateral.setLayout(pnlMenuLateralLayout);
         pnlMenuLateralLayout.setHorizontalGroup(
             pnlMenuLateralLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(pnlMenuLateralLayout.createSequentialGroup()
-                .addContainerGap()
                 .addGroup(pnlMenuLateralLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addComponent(btnInicio, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(btnPacientes, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(btnEspecialidades, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(btnMedicos, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(btnCitas, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(btnReportes, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(btnUsuarios, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(btnCerrarSesion, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(btnHorarios, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addGroup(pnlMenuLateralLayout.createSequentialGroup()
+                        .addContainerGap()
+                        .addGroup(pnlMenuLateralLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addComponent(btnInicio, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(btnPacientes, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(btnEspecialidades, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(btnMedicos, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(btnCitas, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(btnReportes, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(btnUsuarios, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(btnCerrarSesion, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(btnHorarios, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                    .addGroup(pnlMenuLateralLayout.createSequentialGroup()
+                        .addGap(40, 40, 40)
+                        .addComponent(jLabel1)))
                 .addContainerGap(24, Short.MAX_VALUE))
         );
         pnlMenuLateralLayout.setVerticalGroup(
             pnlMenuLateralLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(pnlMenuLateralLayout.createSequentialGroup()
-                .addContainerGap(124, Short.MAX_VALUE)
+                .addContainerGap()
+                .addComponent(jLabel1, javax.swing.GroupLayout.PREFERRED_SIZE, 124, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 32, Short.MAX_VALUE)
                 .addComponent(btnInicio, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(42, 42, 42)
                 .addComponent(btnPacientes, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
@@ -261,7 +384,7 @@ public class FrmMenuPrincipal extends javax.swing.JFrame {
         );
         pnlInicioLayout.setVerticalGroup(
             pnlInicioLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 675, Short.MAX_VALUE)
+            .addGap(0, 713, Short.MAX_VALUE)
         );
 
         pnlContenido.add(pnlInicio, "card2");
@@ -286,8 +409,8 @@ public class FrmMenuPrincipal extends javax.swing.JFrame {
     }//GEN-LAST:event_btnInicioActionPerformed
 
     private void btnCerrarSesionActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnCerrarSesionActionPerformed
-        int opcion = javax.swing.JOptionPane.showConfirmDialog(this,"¿Deseas cerrar la sesión actual?","Cerrar sesión",
-                javax.swing.JOptionPane.YES_NO_OPTION,javax.swing.JOptionPane.QUESTION_MESSAGE);
+        int opcion = javax.swing.JOptionPane.showConfirmDialog(this, "¿Deseas cerrar la sesión actual?", "Cerrar sesión",
+                javax.swing.JOptionPane.YES_NO_OPTION, javax.swing.JOptionPane.QUESTION_MESSAGE);
 
         if (opcion == javax.swing.JOptionPane.YES_OPTION) {
             FrmLogin login = new FrmLogin();
@@ -435,23 +558,22 @@ public class FrmMenuPrincipal extends javax.swing.JFrame {
         for (javax.swing.JButton boton : botones) {
             boolean activo = boton == seleccionado;
 
-            boton.setBackground(activo ? new java.awt.Color(225, 243, 244): new java.awt.Color(11, 73, 87));
+            boton.setBackground(activo ? new java.awt.Color(225, 243, 244) : new java.awt.Color(11, 73, 87));
 
             boton.setForeground(activo ? new java.awt.Color(4, 65, 78) : java.awt.Color.WHITE);
 
-            boton.setFont(new java.awt.Font("Segoe UI",  activo ? java.awt.Font.BOLD : java.awt.Font.PLAIN, 14));
+            boton.setFont(new java.awt.Font("Segoe UI", activo ? java.awt.Font.BOLD : java.awt.Font.PLAIN, 14));
 
             boton.setFocusPainted(false);
             boton.setOpaque(true);
             boton.setContentAreaFilled(true);
 
-            boton.setBorder(javax.swing.BorderFactory.createCompoundBorder(javax.swing.BorderFactory.createMatteBorder( 0, 4, 0, 0,
-                            activo ? new java.awt.Color(19, 165, 171) : new java.awt.Color(11, 73, 87)),
+            boton.setBorder(javax.swing.BorderFactory.createCompoundBorder(javax.swing.BorderFactory.createMatteBorder(0, 4, 0, 0,
+                    activo ? new java.awt.Color(19, 165, 171) : new java.awt.Color(11, 73, 87)),
                     javax.swing.BorderFactory.createEmptyBorder(0, 12, 0, 8)));
         }
     }
 
-   
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton btnCerrarSesion;
@@ -463,6 +585,7 @@ public class FrmMenuPrincipal extends javax.swing.JFrame {
     private javax.swing.JButton btnPacientes;
     private javax.swing.JButton btnReportes;
     private javax.swing.JButton btnUsuarios;
+    private javax.swing.JLabel jLabel1;
     private javax.swing.JLabel lblTituloSeccion;
     private javax.swing.JLabel lblUsuarioSesion;
     private javax.swing.JPanel pnlCabecera;

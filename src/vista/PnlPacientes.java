@@ -221,7 +221,7 @@ public class PnlPacientes extends javax.swing.JPanel {
         txtBuscarPaciente = new javax.swing.JTextField();
         cboEstado = new javax.swing.JComboBox<>();
         lblBuscarPaciente = new javax.swing.JLabel();
-        lblEstado = new javax.swing.JLabel();
+        lblBuscarPaciente1 = new javax.swing.JLabel();
         scpPacientes = new javax.swing.JScrollPane();
         tblPacientes = new javax.swing.JTable();
         pnlAcciones = new javax.swing.JPanel();
@@ -298,9 +298,9 @@ public class PnlPacientes extends javax.swing.JPanel {
         lblBuscarPaciente.setForeground(new java.awt.Color(4, 65, 78));
         lblBuscarPaciente.setText("Buscar paciente por DNI, nombres o apellidos");
 
-        lblEstado.setFont(new java.awt.Font("Segoe UI", 1, 13)); // NOI18N
-        lblEstado.setForeground(new java.awt.Color(4, 65, 78));
-        lblEstado.setText("Estado");
+        lblBuscarPaciente1.setFont(new java.awt.Font("Segoe UI", 1, 13)); // NOI18N
+        lblBuscarPaciente1.setForeground(new java.awt.Color(4, 65, 78));
+        lblBuscarPaciente1.setText("Estado");
 
         javax.swing.GroupLayout pnlFiltrosLayout = new javax.swing.GroupLayout(pnlFiltros);
         pnlFiltros.setLayout(pnlFiltrosLayout);
@@ -309,13 +309,12 @@ public class PnlPacientes extends javax.swing.JPanel {
             .addGroup(pnlFiltrosLayout.createSequentialGroup()
                 .addContainerGap()
                 .addGroup(pnlFiltrosLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addGroup(pnlFiltrosLayout.createSequentialGroup()
-                        .addComponent(txtBuscarPaciente, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addGap(60, 60, 60)
-                        .addGroup(pnlFiltrosLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                            .addComponent(lblEstado)
-                            .addComponent(cboEstado, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                    .addComponent(txtBuscarPaciente, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(lblBuscarPaciente))
+                .addGap(60, 60, 60)
+                .addGroup(pnlFiltrosLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(lblBuscarPaciente1)
+                    .addComponent(cboEstado, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addContainerGap(281, Short.MAX_VALUE))
         );
         pnlFiltrosLayout.setVerticalGroup(
@@ -324,7 +323,7 @@ public class PnlPacientes extends javax.swing.JPanel {
                 .addContainerGap()
                 .addGroup(pnlFiltrosLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(lblBuscarPaciente)
-                    .addComponent(lblEstado))
+                    .addComponent(lblBuscarPaciente1))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 8, Short.MAX_VALUE)
                 .addGroup(pnlFiltrosLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(txtBuscarPaciente, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
@@ -400,8 +399,8 @@ public class PnlPacientes extends javax.swing.JPanel {
     private javax.swing.JButton btnNuevoPaciente;
     private javax.swing.JComboBox<String> cboEstado;
     private javax.swing.JLabel lblBuscarPaciente;
+    private javax.swing.JLabel lblBuscarPaciente1;
     private javax.swing.JLabel lblDescripcion;
-    private javax.swing.JLabel lblEstado;
     private javax.swing.JLabel lblTitulo;
     private javax.swing.JPanel pnlAcciones;
     private javax.swing.JPanel pnlContenidoPacientes;

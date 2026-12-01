@@ -191,6 +191,8 @@ public class PnlEspecialidades extends javax.swing.JPanel {
         pnlFiltros = new javax.swing.JPanel();
         txtBuscarEspecialidad = new javax.swing.JTextField();
         cboEstado = new javax.swing.JComboBox<>();
+        lblBuscarPaciente = new javax.swing.JLabel();
+        lblBuscarPaciente1 = new javax.swing.JLabel();
         scpEspecialidades = new javax.swing.JScrollPane();
         tblEspecialidades = new javax.swing.JTable();
         pnlAcciones = new javax.swing.JPanel();
@@ -260,25 +262,41 @@ public class PnlEspecialidades extends javax.swing.JPanel {
         cboEstado.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Todos", "Activos", "Inactivos" }));
         cboEstado.setPreferredSize(new java.awt.Dimension(160, 38));
 
+        lblBuscarPaciente.setFont(new java.awt.Font("Segoe UI", 1, 13)); // NOI18N
+        lblBuscarPaciente.setForeground(new java.awt.Color(4, 65, 78));
+        lblBuscarPaciente.setText("Estado");
+
+        lblBuscarPaciente1.setFont(new java.awt.Font("Segoe UI", 1, 13)); // NOI18N
+        lblBuscarPaciente1.setForeground(new java.awt.Color(4, 65, 78));
+        lblBuscarPaciente1.setText("Buscar especialidad por nombre");
+
         javax.swing.GroupLayout pnlFiltrosLayout = new javax.swing.GroupLayout(pnlFiltros);
         pnlFiltros.setLayout(pnlFiltrosLayout);
         pnlFiltrosLayout.setHorizontalGroup(
             pnlFiltrosLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(pnlFiltrosLayout.createSequentialGroup()
                 .addContainerGap()
-                .addComponent(txtBuscarEspecialidad, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(29, 29, 29)
-                .addComponent(cboEstado, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addContainerGap(167, Short.MAX_VALUE))
+                .addGroup(pnlFiltrosLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(txtBuscarEspecialidad, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(lblBuscarPaciente1))
+                .addGap(42, 42, 42)
+                .addGroup(pnlFiltrosLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(lblBuscarPaciente)
+                    .addComponent(cboEstado, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addContainerGap(154, Short.MAX_VALUE))
         );
         pnlFiltrosLayout.setVerticalGroup(
             pnlFiltrosLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(pnlFiltrosLayout.createSequentialGroup()
-                .addGap(19, 19, 19)
+            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, pnlFiltrosLayout.createSequentialGroup()
+                .addContainerGap(12, Short.MAX_VALUE)
+                .addGroup(pnlFiltrosLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(lblBuscarPaciente)
+                    .addComponent(lblBuscarPaciente1))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addGroup(pnlFiltrosLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(txtBuscarEspecialidad, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(cboEstado, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addContainerGap(23, Short.MAX_VALUE))
+                .addContainerGap())
         );
 
         pnlContenidoEspecialidades.add(pnlFiltros, java.awt.BorderLayout.NORTH);
@@ -338,6 +356,8 @@ public class PnlEspecialidades extends javax.swing.JPanel {
     private javax.swing.JButton btnEditarEspecialidad;
     private javax.swing.JButton btnNuevaEspecialidad;
     private javax.swing.JComboBox<String> cboEstado;
+    private javax.swing.JLabel lblBuscarPaciente;
+    private javax.swing.JLabel lblBuscarPaciente1;
     private javax.swing.JLabel lblDescripcion;
     private javax.swing.JLabel lblTitulo;
     private javax.swing.JPanel pnlAcciones;

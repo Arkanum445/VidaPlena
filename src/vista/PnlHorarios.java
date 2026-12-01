@@ -267,6 +267,9 @@ public class PnlHorarios extends javax.swing.JPanel {
         txtBuscarMedico = new javax.swing.JTextField();
         cboDiaSemana = new javax.swing.JComboBox<>();
         cboEstado = new javax.swing.JComboBox<>();
+        lblBuscarPaciente3 = new javax.swing.JLabel();
+        lblBuscarPaciente4 = new javax.swing.JLabel();
+        lblBuscarPaciente5 = new javax.swing.JLabel();
         scpHorarios = new javax.swing.JScrollPane();
         tblHorarios = new javax.swing.JTable();
         pnlAcciones = new javax.swing.JPanel();
@@ -330,17 +333,32 @@ public class PnlHorarios extends javax.swing.JPanel {
 
         pnlContenidoHorarios.setLayout(new java.awt.BorderLayout());
 
+        pnlFiltros.setPreferredSize(new java.awt.Dimension(734, 80));
+
         txtBuscarMedico.setPreferredSize(new java.awt.Dimension(380, 38));
 
         cboDiaSemana.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
         cboDiaSemana.setForeground(new java.awt.Color(51, 65, 85));
         cboDiaSemana.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Todos los días", "Lunes", "Martes", "Miércoles", "Jueves", "Viernes", "Sábado", "Domingo" }));
         cboDiaSemana.setPreferredSize(new java.awt.Dimension(180, 38));
+        cboDiaSemana.addActionListener(this::cboDiaSemanaActionPerformed);
 
         cboEstado.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
         cboEstado.setForeground(new java.awt.Color(51, 65, 85));
         cboEstado.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Todos", "Activos", "Inactivos" }));
         cboEstado.setPreferredSize(new java.awt.Dimension(150, 38));
+
+        lblBuscarPaciente3.setFont(new java.awt.Font("Segoe UI", 1, 13)); // NOI18N
+        lblBuscarPaciente3.setForeground(new java.awt.Color(4, 65, 78));
+        lblBuscarPaciente3.setText("Buscar médico");
+
+        lblBuscarPaciente4.setFont(new java.awt.Font("Segoe UI", 1, 13)); // NOI18N
+        lblBuscarPaciente4.setForeground(new java.awt.Color(4, 65, 78));
+        lblBuscarPaciente4.setText("Día de atención");
+
+        lblBuscarPaciente5.setFont(new java.awt.Font("Segoe UI", 1, 13)); // NOI18N
+        lblBuscarPaciente5.setForeground(new java.awt.Color(4, 65, 78));
+        lblBuscarPaciente5.setText("Estado");
 
         javax.swing.GroupLayout pnlFiltrosLayout = new javax.swing.GroupLayout(pnlFiltros);
         pnlFiltros.setLayout(pnlFiltrosLayout);
@@ -348,22 +366,33 @@ public class PnlHorarios extends javax.swing.JPanel {
             pnlFiltrosLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(pnlFiltrosLayout.createSequentialGroup()
                 .addContainerGap()
-                .addComponent(txtBuscarMedico, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGroup(pnlFiltrosLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(txtBuscarMedico, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(lblBuscarPaciente3))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(cboDiaSemana, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGroup(pnlFiltrosLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(lblBuscarPaciente4)
+                    .addComponent(cboDiaSemana, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(cboEstado, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGroup(pnlFiltrosLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(cboEstado, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(lblBuscarPaciente5))
                 .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
         pnlFiltrosLayout.setVerticalGroup(
             pnlFiltrosLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(pnlFiltrosLayout.createSequentialGroup()
+            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, pnlFiltrosLayout.createSequentialGroup()
                 .addContainerGap()
                 .addGroup(pnlFiltrosLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(txtBuscarMedico, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(lblBuscarPaciente3)
+                    .addComponent(lblBuscarPaciente4)
+                    .addComponent(lblBuscarPaciente5))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addGroup(pnlFiltrosLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(cboEstado, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(cboDiaSemana, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(cboEstado, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                    .addComponent(txtBuscarMedico, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addContainerGap(11, Short.MAX_VALUE))
         );
 
         pnlContenidoHorarios.add(pnlFiltros, java.awt.BorderLayout.NORTH);
@@ -420,6 +449,10 @@ public class PnlHorarios extends javax.swing.JPanel {
         this.cambiarEstadoHorario();
     }//GEN-LAST:event_btnCambiarEstadoActionPerformed
 
+    private void cboDiaSemanaActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_cboDiaSemanaActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_cboDiaSemanaActionPerformed
+
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton btnCambiarEstado;
@@ -427,6 +460,9 @@ public class PnlHorarios extends javax.swing.JPanel {
     private javax.swing.JButton btnNuevoHorario;
     private javax.swing.JComboBox<String> cboDiaSemana;
     private javax.swing.JComboBox<String> cboEstado;
+    private javax.swing.JLabel lblBuscarPaciente3;
+    private javax.swing.JLabel lblBuscarPaciente4;
+    private javax.swing.JLabel lblBuscarPaciente5;
     private javax.swing.JLabel lblDescripcion;
     private javax.swing.JLabel lblTitulo;
     private javax.swing.JPanel pnlAcciones;
